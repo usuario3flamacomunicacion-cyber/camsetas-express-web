@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flama Comunicación | Camisetas Personalizadas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --negro: #0a0a0a;
+            --negro-claro: #141414;
+            --gris: #1f1f1f;
+            --blanco: #ffffff;
+            --rojo: #e63946;
+            --rojo-oscuro: #c1121f;
+            --rojo-brillante: #ff4d6d;
+            --gris-texto: #b0b0b0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--negro);
+            color: var(--blanco);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVEGACIÓN ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid rgba(230, 57, 70, 0.2);
+            transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        nav .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--blanco);
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        nav .logo span {
+            color: var(--rojo);
+        }
+
+        nav .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        nav .nav-links a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        nav .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--rojo);
+            transition: width 0.3s ease;
+        }
+
+        nav .nav-links a:hover {
+            color: var(--rojo);
+        }
+
+        nav .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 2px;
+            background: var(--blanco);
+            transition: all 0.3s ease;
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--negro) 0%, var(--negro-claro) 50%, var(--gris) 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(230, 57, 70, 0.15) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 0%, transparent 70%);
+            animation: pulse 6s ease-in-out infinite reverse;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            padding: 2rem;
+            max-width: 900px;
+            animation: fadeInUp 1s ease-out;
+            transition: transform 0.1s linear, opacity 0.1s linear;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--rojo);
+            color: var(--blanco);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 .highlight {
+            color: var(--rojo);
+            display: block;
+        }
+
+        .hero .slogan {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            color: var(--gris-texto);
+            font-weight: 300;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--rojo);
+            color: var(--blanco);
+            box-shadow: 0 10px 30px rgba(230, 57, 70, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--rojo-oscuro);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(230, 57, 70, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--blanco);
+            border: 2px solid var(--blanco);
+        }
+
+        .btn-secondary:hover {
+            background: var(--blanco);
+            color: var(--negro);
+            transform: translateY(-3px);
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: var(--blanco);
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:hover {
+            background: #128C7E;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.4);
+        }
+
+        .hero-image {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 400px;
+            height: 400px;
+            opacity: 0.1;
+            z-index: 1;
+        }
+
+        .hero-image svg {
+            width: 100%;
+            height: 100%;
+            fill: var(--rojo);
+        }
+
+        /* ===== SECCIONES GENERALES ===== */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--rojo);
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: var(--gris-texto);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 1.5rem auto 0;
+        }
+
+        /* ===== CATÁLOGO ===== */
+        .catalogo {
+            background: var(--negro-claro);
+        }
+
+        .catalogo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .producto-card {
+            background: var(--negro);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .producto-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--rojo);
+            box-shadow: 0 20px 60px rgba(230, 57, 70, 0.15);
+        }
+
+        .producto-imagen {
+            height: 250px;
+            background: linear-gradient(135deg, var(--gris) 0%, var(--negro-claro) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .producto-imagen::before {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: var(--rojo);
+            border-radius: 50%;
+            opacity: 0.1;
+            filter: blur(40px);
+        }
+
+        .producto-imagen svg {
+            width: 120px;
+            height: 120px;
+            fill: var(--rojo);
+            opacity: 0.8;
+            z-index: 1;
+        }
+
+        .producto-info {
+            padding: 1.5rem;
+        }
+
+        .producto-tag {
+            display: inline-block;
+            background: rgba(230, 57, 70, 0.2);
+            color: var(--rojo);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.75rem;
+        }
+
+        .producto-info h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .producto-info p {
+            color: var(--gris-texto);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .producto-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .producto-precio {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--rojo);
+        }
+
+        .producto-precio span {
+            font-size: 0.9rem;
+            color: var(--gris-texto);
+            font-weight: 400;
+        }
+
+        .btn-pedido {
+            background: var(--rojo);
+            color: var(--blanco);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-pedido:hover {
+            background: var(--rojo-oscuro);
+            transform: scale(1.05);
+        }
+
+        /* ===== CÓMO PEDIR ===== */
+        .como-pedir {
+            background: var(--negro);
+        }
+
+        .pasos-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            counter-reset: paso;
+        }
+
+        .paso-card {
+            background: var(--negro-claro);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            position: relative;
+            transition: all 0.4s ease;
+            counter-increment: paso;
+        }
+
+        .paso-card:hover {
+            border-color: var(--rojo);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(230, 57, 70, 0.1);
+        }
+
+        .paso-numero {
+            width: 60px;
+            height: 60px;
+            background: var(--rojo);
+            color: var(--blanco);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 900;
+            margin: 0 auto 1.5rem;
+            position: relative;
+        }
+
+        .paso-numero::before {
+            content: counter(paso);
+        }
+
+        .paso-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .paso-card p {
+            color: var(--gris-texto);
+            font-size: 0.95rem;
+        }
+
+        /* ===== SOBRE NOSOTROS ===== */
+        .sobre-nosotros {
+            background: linear-gradient(180deg, var(--negro-claro) 0%, var(--negro) 100%);
+        }
+
+        .sobre-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .sobre-imagen {
+            position: relative;
+        }
+
+        .sobre-imagen .img-placeholder {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--gris) 0%, var(--negro-claro) 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sobre-imagen .img-placeholder::before {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: var(--rojo);
+            border-radius: 50%;
+            opacity: 0.1;
+            filter: blur(60px);
+        }
+
+        .sobre-imagen .img-placeholder svg {
+            width: 150px;
+            height: 150px;
+            fill: var(--rojo);
+            opacity: 0.6;
+            z-index: 1;
+        }
+
+        .sobre-imagen .experience-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: var(--rojo);
+            color: var(--blanco);
+            padding: 1.5rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(230, 57, 70, 0.3);
+        }
+
+        .experience-badge .number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            display: block;
+            line-height: 1;
+        }
+
+        .experience-badge .text {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .sobre-texto h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .sobre-texto p {
+            color: var(--gris-texto);
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item .number {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--rojo);
+            display: block;
+        }
+
+        .stat-item .label {
+            font-size: 0.8rem;
+            color: var(--gris-texto);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ===== CONTACTO ===== */
+        .contacto {
+            background: var(--negro-claro);
+        }
+
+        .contacto-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contacto-form {
+            background: var(--negro);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            background: var(--gris);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: var(--blanco);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--rojo);
+            box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .contacto-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .info-card {
+            background: var(--negro);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            border-color: var(--rojo);
+            transform: translateX(5px);
+        }
+
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(230, 57, 70, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .info-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--rojo);
+        }
+
+        .info-content h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .info-content p {
+            color: var(--gris-texto);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .info-content a {
+            color: var(--rojo);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .info-content a:hover {
+            text-decoration: underline;
+        }
+
+        .whatsapp-cta {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .whatsapp-cta h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .whatsapp-cta p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .whatsapp-cta .btn {
+            background: var(--blanco);
+            color: #128C7E;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .whatsapp-cta .btn:hover {
+            background: var(--negro);
+            color: var(--blanco);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--negro);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        footer .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        footer .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--blanco);
+            margin-bottom: 1rem;
+        }
+
+        footer .logo span {
+            color: var(--rojo);
+        }
+
+        footer p {
+            color: var(--gris-texto);
+            font-size: 0.9rem;
+        }
+
+        footer .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        footer .social-links a {
+            width: 40px;
+            height: 40px;
+            background: var(--gris);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        footer .social-links a:hover {
+            background: var(--rojo);
+            transform: translateY(-3px);
+        }
+
+        footer .social-links svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--blanco);
+        }
+
+        /* ===== SCROLL ANIMATIONS ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== TOAST NOTIFICATIONS ===== */
+        .toast-notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            z-index: 10000;
+            transform: translateX(120%);
+            transition: transform 0.4s ease;
+            max-width: 350px;
+            font-size: 0.95rem;
+        }
+
+        .toast-success {
+            background: var(--rojo);
+            color: var(--blanco);
+        }
+
+        .toast-error {
+            background: #dc2626;
+            color: var(--blanco);
+        }
+
+        /* ===== FOCUS VISIBLE ===== */
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        textarea:focus-visible,
+        select:focus-visible {
+            outline: 2px solid var(--rojo);
+            outline-offset: 2px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            nav .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--negro);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            nav .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+
+            .sobre-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .sobre-imagen .experience-badge {
+                right: 10px;
+                bottom: -10px;
+                padding: 1rem 1.5rem;
+            }
+
+            .experience-badge .number {
+                font-size: 1.8rem;
+            }
+
+            .contacto-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            .catalogo-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pasos-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .producto-card {
+                margin: 0 -0.5rem;
+            }
+
+            .contacto-form {
+                padding: 1.5rem;
+            }
+        }
+
+        /* ===== REDUCED MOTION ===== */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .hero::before,
+            .hero::after {
+                animation: none;
+            }
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--negro);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--rojo);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--rojo-oscuro);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVEGACIÓN -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">FLAMA <span>COMUNICACIÓN</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#catalogo">Catálogo</a></li>
+                <li><a href="#como-pedir">Cómo Pedir</a></li>
+                <li><a href="#sobre-nosotros">Nosotros</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+        <div class="hero-image">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+            </svg>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">🔥 Camisetas 100% Personalizadas</div>
+	    <div class="hero-badge">EJEMPLO PARA EL CANAL DE YOUTUBE DE INFOBLOGEC</div>
+            <h1>
+                Tu Idea.<br>
+                <span class="highlight">Tu Estilo.</span><br>
+                Tu Camiseta.
+            </h1>
+            <p class="slogan">
+                Diseñamos e imprimimos camisetas únicas que hablan por ti. 
+                Calidad premium, entrega rápida y precios que enamoran.
+            </p>
+            <div class="hero-buttons">
+                <a href="#catalogo" class="btn btn-primary">Ver Catálogo</a>
+                <a href="https://wa.me/521234567890?text=Hola%20Flama%20Comunicación,%20quiero%20hacer%20un%20pedido%20de%20camisetas%20personalizadas" class="btn btn-whatsapp" target="_blank">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    Pedir por WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section class="catalogo" id="catalogo">
+        <div class="section-header reveal">
+            <h2>Nuestro Catálogo</h2>
+            <p>Seleccionamos las mejores prendas para que tu diseño brille con calidad premium.</p>
+        </div>
+        <div class="catalogo-grid">
+            <!-- Producto 1 -->
+            <div class="producto-card reveal">
+                <div class="producto-imagen">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                    </svg>
+                </div>
+                <div class="producto-info">
+                    <span class="producto-tag">Más Vendido</span>
+                    <h3>Camiseta Clásica Premium</h3>
+                    <p>Algodón 100% peinado de 180 gsm. Corte clásico unisex, ideal para cualquier diseño. Disponible en 15 colores base.</p>
+                    <div class="producto-footer">
+                        <div class="producto-precio">$30 <span>DOLARES</span></div>
+                        <button class="btn-pedido" onclick="pedirWhatsApp('Camiseta Clásica Premium')">Pedir</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 2 -->
+            <div class="producto-card reveal">
+                <div class="producto-imagen">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                </div>
+                <div class="producto-info">
+                    <span class="producto-tag">Nuevo</span>
+                    <h3>Camiseta Oversize Trend</h3>
+                    <p>Corte oversized moderno, 100% algodón ring-spun de 220 gsm. El favorito de los influencers y marcas de streetwear.</p>
+                    <div class="producto-footer">
+                        <div class="producto-precio">$35 <span>DOLARES</span></div>
+                        <button class="btn-pedido" onclick="pedirWhatsApp('Camiseta Oversize Trend')">Pedir</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 3 -->
+            <div class="producto-card reveal">
+                <div class="producto-imagen">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                </div>
+                <div class="producto-info">
+                    <span class="producto-tag">Ecológica</span>
+                    <h3>Camiseta Orgánica Eco</h3>
+                    <p>Algodón orgánico certificado GOTS. Tinte ecológico, sin químicos nocivos. Para marcas consciente con el planeta.</p>
+                    <div class="producto-footer">
+                        <div class="producto-precio">$15 <span>DOLARES</span></div>
+                        <button class="btn-pedido" onclick="pedirWhatsApp('Camiseta Orgánica Eco')">Pedir</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 4 -->
+            <div class="producto-card reveal">
+                <div class="producto-imagen">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22 14.86 20.57 16.29 22 18.43 19.86 19.86 21.29 21.29 19.86 19.86 18.43 22 16.29z"/>
+                    </svg>
+                </div>
+                <div class="producto-info">
+                    <span class="producto-tag">Deportiva</span>
+                    <h3>Camiseta DryFit Sport</h3>
+                    <p>Tejido técnico transpirable de poliéster de alta performance. Ideal para eventos deportivos, gimnasios y equipos.</p>
+                    <div class="producto-footer">
+                        <div class="producto-precio">$12 <span>DOLARES</span></div>
+                        <button class="btn-pedido" onclick="pedirWhatsApp('Camiseta DryFit Sport')">Pedir</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 5 -->
+            <div class="producto-card reveal">
+                <div class="producto-imagen">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
+                    </svg>
+                </div>
+                <div class="producto-info">
+                    <span class="producto-tag">Corporativa</span>
+                    <h3>Pack Empresarial 10 prendas</h3>
+                    <p>Kit completo para tu equipo: 10 camisetas personalizadas con tu logo, en caja de regalo premium. Incluye diseño gratis.</p>
+                    <div class="producto-footer">
+                        <div class="producto-precio">$90 <span>DOLARES</span></div>
+                        <button class="btn-pedido" onclick="pedirWhatsApp('Pack Empresarial 10 pzas')">Pedir</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 6 -->
+            <div class="producto-card reveal">
+                <div class="producto-imagen">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+                <div class="producto-info">
+                    <span class="producto-tag">Exclusivo</span>
+                    <h3>Camiseta Edición Limitada</h3>
+                    <p>Diseño exclusivo de colaboración con artistas locales. Numerada y firmada. Solo 100 unidades disponibles.</p>
+                    <div class="producto-footer">
+                        <div class="producto-precio">$25 <span>DOLARES</span></div>
+                        <button class="btn-pedido" onclick="pedirWhatsApp('Camiseta Edición Limitada')">Pedir</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CÓMO PEDIR -->
+    <section class="como-pedir" id="como-pedir">
+        <div class="section-header reveal">
+            <h2>¿Cómo Pedir?</h2>
+            <p>En solo 4 pasos tendrás tu camiseta personalizada en tus manos.</p>
+        </div>
+        <div class="pasos-container">
+            <div class="paso-card reveal">
+                <div class="paso-numero"></div>
+                <h3>Elige tu Modelo</h3>
+                <p>Selecciona la camiseta que más te guste de nuestro catálogo. Tenemos opciones para todos los gustos y necesidades.</p>
+            </div>
+            <div class="paso-card reveal">
+                <div class="paso-numero"></div>
+                <h3>Envía tu Diseño</h3>
+                <p>Compártenos tu idea, logo o imagen por WhatsApp. Nuestro equipo de diseño te ayudará a perfeccionarlo.</p>
+            </div>
+            <div class="paso-card reveal">
+                <div class="paso-numero"></div>
+                <h3>Recibe tu Mockup</h3>
+                <p>Te enviamos una vista previa digital de tu camiseta para que apruebes antes de imprimir. Sin sorpresas.</p>
+            </div>
+            <div class="paso-card reveal">
+                <div class="paso-numero"></div>
+                <h3>Imprimimos y Entregamos</h3>
+                <p>Con tu aprobación, imprimimos con la mejor calidad y te la entregamos en 3-5 días hábiles. ¡Listo para lucir!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE NOSOTROS -->
+    <section class="sobre-nosotros" id="sobre-nosotros">
+        <div class="sobre-content">
+            <div class="sobre-imagen reveal">
+                <div class="img-placeholder">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                    </svg>
+                </div>
+                <div class="experience-badge">
+                    <span class="number">8+</span>
+                    <span class="text">Años de<br>Experiencia</span>
+                </div>
+            </div>
+            <div class="sobre-texto reveal">
+                <h3>Desde 2017 llevando tu mensaje al mundo, una camiseta a la vez.</h3>
+                <p>
+                    Flama Comunicación nació con una idea simple pero poderosa: <strong>la ropa puede ser el mejor altavoz de tu identidad</strong>. 
+                    Lo que comenzó como un pequeño taller de serigrafía en un garaje, se ha convertido en un estudio de impresión digital de referencia 
+                    para emprendedores, marcas y artistas.
+                </p>
+                <p>
+                    Creemos que cada diseño cuenta una historia. Por eso invertimos en tecnología de impresión de última generación — 
+                    desde serigrafía tradicional hasta DTF (Direct to Film) y sublimación — para garantizar que tus colores brillen 
+                    y tu mensaje perdure en el tiempo.
+                </p>
+                <p>
+                    Nuestro equipo está formado por diseñadores apasionados, técnicos de impresión obsesionados con la calidad, 
+                    y una filosofía clara: <span style="color: var(--rojo);">si puedes imaginarlo, podemos estamparlo</span>.
+                </p>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="number">15K+</span>
+                        <span class="label">Camisetas Impresas</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="number">500+</span>
+                        <span class="label">Clientes Felices</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="number">98%</span>
+                        <span class="label">Satisfacción</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="contacto" id="contacto">
+        <div class="section-header reveal">
+            <h2>Contáctanos</h2>
+            <p>¿Tienes una idea? Hablemos. Estamos listos para convertirla en realidad.</p>
+        </div>
+        <div class="contacto-grid">
+            <div class="contacto-form reveal">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="nombre">Nombre Completo</label>
+                        <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Correo Electrónico</label>
+                        <input type="email" id="email" name="email" required placeholder="tu@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">Teléfono / WhatsApp</label>
+                        <input type="tel" id="telefono" name="telefono" placeholder="+593 983 36 2056">
+                    </div>
+                    <div class="form-group">
+                        <label for="tipo">Tipo de Pedido</label>
+                        <select id="tipo" name="tipo" required>
+                            <option value="">Selecciona una opción</option>
+                            <option value="personal">Camiseta Personal</option>
+                            <option value="empresarial">Pedido Empresarial</option>
+                            <option value="evento">Motociclismo / Personalizado</option>
+                            <option value="escolar">Uniforme Escolar</option>
+			    <option value="escolar">Camisetas básicas</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="mensaje">Cuéntanos tu idea</label>
+                        <textarea id="mensaje" name="mensaje" required placeholder="Describe tu diseño, cantidad, colores..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                        Enviar Mensaje
+                    </button>
+                </form>
+            </div>
+            <div class="contacto-info reveal">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                    </div>
+                    <div class="info-content">
+                        <h4>Teléfono / WhatsApp</h4>
+                        <p><a href="tel:+593983362056">+593 983 3620 56</a><br>Lunes a Sábado, 9:00 - 17:00</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    </div>
+                    <div class="info-content">
+                        <h4>Correo Electrónico</h4>
+                        <p><a href="mailto:contacto@flamacomunicacion.com">contacto@flamacomunicacion.com</a><br>Respondemos en menos de 24 horas</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                    </div>
+                    <div class="info-content">
+                        <h4>Dirección del Taller</h4>
+                        <p>Valle de Los Chillos<br>Quito - Ecuador</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                    </div>
+                    <div class="info-content">
+                        <h4>Horario de Atención</h4>
+                        <p>Lunes a Viernes: 9:00 - 17:00<br>Sábados: 09:00 - 13:00<br>Domingos: Completamente Cerrados</p>
+                    </div>
+                </div>
+
+                <div class="whatsapp-cta">
+                    <h4>¿Prefieres WhatsApp?</h4>
+                    <p>Escríbenos directamente y te atenderemos al instante.</p>
+                    <a href="https://wa.me/521234567890?text=Hola%20Flama%20Comunicación,%20me%20interesa%20hacer%20un%20pedido" class="btn" target="_blank">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        Abrir WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="logo">FLAMA <span>COMUNICACIÓN</span></div>
+            <div class="social-links">
+                <a href="https://www.facebook.com/?locale=es_LA" aria-label="Facebook">
+                    <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+                <a href="#" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                </a>
+                <a href="#" aria-label="TikTok">
+                    <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+                </a>
+            </div>
+            <p>© <span class="current-year">2026</span> Flama Comunicación. Todos los derechos reservados.<br>
+            Hecho con 🔥 en Quito - Ecuador.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================
+        // FLAMA COMUNICACIÓN - JAVASCRIPT COMPLETO
+        // ============================================
+
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // ============================================
+            // 1. MENÚ MÓVIL
+            // ============================================
+            const menuToggle = document.getElementById('menuToggle');
+            const navLinks = document.getElementById('navLinks');
+            
+            if (menuToggle && navLinks) {
+                menuToggle.addEventListener('click', () => {
+                    navLinks.classList.toggle('active');
+                    menuToggle.classList.toggle('active');
+                });
+                
+                // Cerrar menú al hacer clic en un enlace
+                document.querySelectorAll('.nav-links a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        navLinks.classList.remove('active');
+                        menuToggle.classList.remove('active');
+                    });
+                });
+                
+                // Cerrar menú al hacer clic fuera
+                document.addEventListener('click', (e) => {
+                    if (!navLinks.contains(e.target) && !menuToggle.contains(e.target)) {
+                        navLinks.classList.remove('active');
+                        menuToggle.classList.remove('active');
+                    }
+                });
+            }
+
+            // ============================================
+            // 2. SCROLL ANIMATIONS (Intersection Observer)
+            // ============================================
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // ============================================
+            // 3. NAVBAR SCROLL EFFECT
+            // ============================================
+            let lastScroll = 0;
+            const nav = document.querySelector('nav');
+            
+            window.addEventListener('scroll', () => {
+                const currentScroll = window.pageYOffset;
+                
+                // Ocultar/mostrar navbar al hacer scroll hacia abajo/arriba
+                if (currentScroll > lastScroll && currentScroll > 200) {
+                    nav.style.transform = 'translateY(-100%)';
+                } else {
+                    nav.style.transform = 'translateY(0)';
+                }
+                
+                // Cambiar estilo al pasar los 100px
+                if (currentScroll > 100) {
+                    nav.style.background = 'rgba(10, 10, 10, 0.98)';
+                    nav.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.5)';
+                } else {
+                    nav.style.background = 'rgba(10, 10, 10, 0.95)';
+                    nav.style.boxShadow = 'none';
+                }
+                
+                lastScroll = currentScroll;
+            });
+
+            // ============================================
+            // 4. SMOOTH SCROLL PARA ENLACES INTERNOS
+            // ============================================
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    if (href === '#') return;
+                    
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    
+                    if (target) {
+                        const offsetTop = target.offsetTop - 80;
+                        window.scrollTo({
+                            top: offsetTop,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // ============================================
+            // 5. WHATSAPP INTEGRATION
+            // ============================================
+            const WHATSAPP_NUMBER = '521234567890'; // ← REEMPLAZA CON TU NÚMERO
+            
+            // Pedido rápido desde catálogo
+            window.pedirWhatsApp = function(producto) {
+                const mensaje = `Hola Flama Comunicación 👋\n\nMe interesa hacer un pedido de:\n*${producto}*\n\n¿Podemos coordinar los detalles?`;
+                const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensaje)}`;
+                window.open(url, '_blank');
+            };
+
+            // ============================================
+            // 6. FORMULARIO DE CONTACTO
+            // ============================================
+            const contactForm = document.getElementById('contactForm');
+            
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const nombre = document.getElementById('nombre').value.trim();
+                    const email = document.getElementById('email').value.trim();
+                    const telefono = document.getElementById('telefono').value.trim();
+                    const tipo = document.getElementById('tipo').value;
+                    const mensaje = document.getElementById('mensaje').value.trim();
+                    
+                    // Validación
+                    if (!nombre || !email || !tipo || !mensaje) {
+                        mostrarNotificacion('Por favor completa todos los campos obligatorios', 'error');
+                        return;
+                    }
+                    
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(email)) {
+                        mostrarNotificacion('Por favor ingresa un email válido', 'error');
+                        return;
+                    }
+                    
+                    const tiposPedido = {
+                        'personal': 'Camiseta Personal',
+                        'empresarial': 'Pedido Empresarial',
+                        'evento': 'Evento / Concierto',
+                        'escolar': 'Uniforme Escolar',
+                        'otro': 'Otro'
+                    };
+                    
+                    const texto = `*Nuevo mensaje desde la web* 🔥\n\n` +
+                        `*Nombre:* ${nombre}\n` +
+                        `*Email:* ${email}\n` +
+                        `*Teléfono:* ${telefono || 'No proporcionado'}\n` +
+                        `*Tipo de pedido:* ${tiposPedido[tipo] || tipo}\n\n` +
+                        `*Mensaje:*\n${mensaje}`;
+                    
+                    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(texto)}`;
+                    window.open(url, '_blank');
+                    
+                    contactForm.reset();
+                    mostrarNotificacion('¡Mensaje enviado! Te redirigimos a WhatsApp', 'success');
+                });
+            }
+
+            // ============================================
+            // 7. SISTEMA DE NOTIFICACIONES (Toast)
+            // ============================================
+            function mostrarNotificacion(mensaje, tipo = 'success') {
+                const notificacionesExistentes = document.querySelectorAll('.toast-notification');
+                notificacionesExistentes.forEach(n => n.remove());
+                
+                const toast = document.createElement('div');
+                toast.className = `toast-notification toast-${tipo}`;
+                toast.innerHTML = `
+                    <span class="toast-icon">${tipo === 'success' ? '✅' : '❌'}</span>
+                    <span class="toast-message">${mensaje}</span>
+                `;
+                
+                document.body.appendChild(toast);
+                
+                requestAnimationFrame(() => {
+                    toast.style.transform = 'translateX(0)';
+                });
+                
+                setTimeout(() => {
+                    toast.style.transform = 'translateX(120%)';
+                    setTimeout(() => toast.remove(), 400);
+                }, 4000);
+            }
+
+            // ============================================
+            // 8. CONTADOR ANIMADO (para stats)
+            // ============================================
+            const counters = document.querySelectorAll('.stat-item .number');
+            
+            const counterObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const target = entry.target;
+                        const text = target.textContent;
+                        const num = parseInt(text.replace(/\D/g, ''));
+                        const suffix = text.replace(/[0-9]/g, '');
+                        const duration = 2000;
+                        const startTime = performance.now();
+                        
+                        function updateCounter(currentTime) {
+                            const elapsed = currentTime - startTime;
+                            const progress = Math.min(elapsed / duration, 1);
+                            const easeOut = 1 - Math.pow(1 - progress, 3);
+                            const current = Math.floor(0 + (num - 0) * easeOut);
+                            
+                            target.textContent = current + suffix;
+                            
+                            if (progress < 1) {
+                                requestAnimationFrame(updateCounter);
+                            }
+                        }
+                        
+                        requestAnimationFrame(updateCounter);
+                        counterObserver.unobserve(target);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            counters.forEach(counter => counterObserver.observe(counter));
+
+            // ============================================
+            // 9. AÑO AUTOMÁTICO EN FOOTER
+            // ============================================
+            const yearSpan = document.querySelector('.current-year');
+            if (yearSpan) {
+                yearSpan.textContent = new Date().getFullYear();
+            }
+
+            // ============================================
+            // 10. EFECTO PARALLAX SUAVE EN HERO
+            // ============================================
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                window.addEventListener('scroll', () => {
+                    const scrolled = window.pageYOffset;
+                    const parallax = hero.querySelector('.hero-content');
+                    if (parallax && scrolled < window.innerHeight) {
+                        parallax.style.transform = `translateY(${scrolled * 0.3}px)`;
+                        parallax.style.opacity = 1 - (scrolled / window.innerHeight) * 0.5;
+                    }
+                });
+            }
+
+            // ============================================
+            // 11. LOADING STATE PARA BOTONES DE PEDIDO
+            // ============================================
+            document.querySelectorAll('.btn-pedido').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const originalText = this.textContent;
+                    this.textContent = 'Abriendo...';
+                    this.style.opacity = '0.7';
+                    
+                    setTimeout(() => {
+                        this.textContent = originalText;
+                        this.style.opacity = '1';
+                    }, 2000);
+                });
+            });
+
+        });
+    </script>
+
+</body>
+</html>
